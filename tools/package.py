@@ -74,11 +74,11 @@ def main():
         sys.exit("Not packaged:\n" + "\n".join(f"  {n}:{l}: {k}: {t}" for n, l, k, t in found))
     part.replace(out)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
-    out.with_name(out.name + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="ascii", newline="\n")
+    out.with_name(out.name + ".sha256").write_bytes(f"{digest}  {out.name}\n".encode("ascii"))
     text = f"# Voxel Director {VERSION} (draft)\n\n{notes(VERSION)}\n\n## Files\n\n| File | SHA-256 |\n|---|---|\n| `{out.name}` | `{digest}` |\n"
     if not extra:
         text += "\n> **Draft note for the maintainers:** no licence has been chosen yet. Without one, nobody may legally use or share this code. Decide before publishing.\n"
-    (dist / f"RELEASE_NOTES-{VERSION}.md").write_text(text, encoding="utf-8", newline="\n")
+    (dist / f"RELEASE_NOTES-{VERSION}.md").write_bytes(text.encode("utf-8"))
     print(f"{out}\n{len(allow) + len(extra)} files, {out.stat().st_size / 1024:.0f} KB\nSHA-256 {digest}")
     if not extra:
         print("Note: no licence file. Choose one before publishing.")

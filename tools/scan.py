@@ -46,7 +46,7 @@ def files(target):
 def scan(target, words=()):
     found = []
     user = getpass.getuser()
-    words = [*words, *([user] if len(user) > 3 else [])]
+    words = [*words, *([user] if len(user) > 3 and user.lower() not in ("runner", "root", "user", "admin", "administrator") else [])]
     for name, data in files(Path(target)):
         end = Path(name).suffix.lower()
         if end in NEVER or Path(name).name.lower() in (".env", "id_rsa"):

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "title": "Round Again",
+  "notes": "Landscape at 30 fps that loops without a visible seam. The camera passes through a shared water reflection from one garden to the other and back",
+  "fps": 30,
+  "duration": 6,
+  "picture": [1280, 720],
+  "loop": true,
+  "seed": 12,
+  "style": {"mood": "dusk", "text": "cream"},
+  "cues": "cues.csv",
+
+  "stages": [
+    {"id": "garden", "set": "hilltop", "options": {"trees": 5, "houses": 2, "leaves": "blossom", "pool": [0, -1.6, 2.6, 1.7]},
+     "props": [
+       {"type": "lantern", "at": [-2.4, 0.9, 0], "power": 26},
+       {"type": "flower", "at": [1.9, 0.5, 0], "size": 0.3, "colour": "#ffd27a"},
+       {"type": "lantern", "id": "her lantern", "held_by": "ada", "hand": "L", "power": 12, "scale": 0.7}
+     ]},
+    {"id": "square", "set": "plaza", "options": {"houses": 5, "wet": 0.5, "puddles": 4, "pool": [0, -1.6, 2.6, 1.7]},
+     "props": [{"type": "crate", "at": [-2.4, 1.6, 0], "size": 0.9, "yaw": 20}]}
+  ],
+
+  "cast": [
+    {"id": "ada", "look": "ember", "stage": "garden", "at": [0.9, 0.9, 0], "yaw": 6, "height": 1.7},
+    {"id": "bo", "look": "moss", "stage": "square", "at": [-0.9, 0.9, 0], "yaw": -6, "height": 1.8}
+  ],
+
+  "placements": {
+    "garden word": {"stage": "garden", "mode": "solid", "at": [-1.5, 1.7, 1.25], "cell": 0.1, "yaw": 6},
+    "water word": {"stage": "square", "mode": "water", "screen": [0.62, 0.3], "height": 0.14, "style": "ice"}
+  },
+
+  "joins": {
+    "down": {"kind": "water", "at": [0.2, -2.5, 0.75], "pitch": -76, "lens": 46},
+    "back": {"kind": "water", "at": [-0.2, -2.5, 0.75], "pitch": -76, "lens": 46}
+  },
+
+  "shots": [
+    {"id": "garden", "start": 0, "stage": "garden", "intent": "Up from the reflection to Ada, then down again",
+     "camera": {"move": "water_pass", "join": "back", "join_out": "down", "high": [0.1, -5.2, 1.5], "aim": [0, 0.9, 1.0], "hold": 0.4, "lens": 34}},
+    {"id": "square", "start": 3, "stage": "square", "intent": "The same move meets Bo in the stone square",
+     "camera": {"move": "water_pass", "join": "down", "join_out": "back", "high": [-0.1, -5.2, 1.5], "aim": [0, 0.9, 1.0], "hold": 0.4, "lens": 34}}
+  ],
+
+  "actions": [
+    {"actor": "ada", "do": "face", "start": 0.6, "end": 2.6, "expression": "smile"},
+    {"actor": "ada", "do": "wave", "start": 0.7, "end": 2.3, "hand": "R"},
+    {"actor": "bo", "do": "face", "start": 3.6, "end": 5.6, "expression": "happy"},
+    {"actor": "bo", "do": "cheer", "start": 3.7, "end": 5.3}
+  ],
+
+  "effects": [
+    {"type": "petals", "stage": "garden", "box": [[-7, 0.6, 0.2], [7, 8, 5]], "count": 80, "drift": [1, 0, -2]},
+    {"type": "fireflies", "stage": "square", "box": [[-6, 0.6, 0.4], [6, 7, 3]], "count": 30}
+  ]
+}

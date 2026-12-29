@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "title": "Your Song",
+  "notes": "30 seconds, square picture on a portrait canvas, words timed by a cue sheet. Put your song next to this file, add an audio entry and replace the placeholder words with the real lyrics",
+  "fps": 24,
+  "duration": 30,
+  "picture": [1080, 1080],
+  "delivery": {"canvas": [1080, 1920], "background": "#000000"},
+  "safe_area": {"left": 0.04, "bottom": 0.04, "right": 0.88, "top": 0.96},
+  "seed": 21,
+  "style": {"mood": "night", "text": "amber", "moon": {"yaw": 10, "elevation": 40, "size": 7}},
+  "cues": "cues.csv",
+
+  "stages": [
+    {"id": "river", "set": "riverside", "options": {"trees": 6, "houses": 3, "leaves": "blossom"},
+     "props": [
+       {"type": "post", "at": [-4.2, -1.75, 0], "height": 2.6, "power": 18},
+       {"type": "post", "at": [3.0, 0.7, 0], "height": 2.8, "power": 30},
+       {"type": "reeds", "at": [-1.4, -3.0, -0.5], "count": 9, "height": 1.6, "seed": 2}
+     ]},
+    {"id": "hill", "set": "hilltop", "options": {"trees": 5, "houses": 2, "leaves": "autumn"},
+     "props": [
+       {"type": "lantern", "at": [-1.4, 0.9, 0], "power": 30},
+       {"type": "crate", "at": [-2.0, 1.5, 0], "size": 0.8, "yaw": 14}
+     ]}
+  ],
+
+  "cast": [
+    {"id": "ada", "look": "ember", "stage": "river", "at": [-6, 0, 0], "yaw": 90, "height": 1.7},
+    {"id": "bo", "look": "moss", "stage": "hill", "at": [0.7, 0.4, 0], "yaw": -20, "height": 1.8}
+  ],
+
+  "placements": {
+    "first sign": {"stage": "river", "mode": "sign", "at": [-5.3, 2.6, 2.1], "cell": 0.085},
+    "second sign": {"stage": "river", "mode": "sign", "at": [-2.5, 2.6, 2.1], "cell": 0.085},
+    "river sky": {"stage": "river", "mode": "sky", "screen": [0.46, 0.84], "distance": 14, "height": 0.11, "light": 0},
+    "river low": {"stage": "river", "mode": "solid", "screen": [0.46, 0.15], "distance": 1.8, "height": 0.1, "light": 6},
+    "hill sky": {"stage": "hill", "mode": "solid", "screen": [0.46, 0.86], "distance": 4.6, "height": 0.1, "light": 8}
+  },
+
+  "joins": {
+    "night sky": {"kind": "sky", "at": [0.6, -1.0, 7.0], "yaw": 10, "pitch": 58, "lens": 30}
+  },
+
+  "shots": [
+    {"id": "arrive", "start": 0, "stage": "river", "subject": "ada", "intent": "Verse: travel beside Ada, words wait on the shore",
+     "camera": {"move": "lateral", "subject": "ada", "offset": [2.2, -3.9, 1.3], "aim_height": 1.2, "lead": 0.2, "lens": 32}},
+    {"id": "face", "start": 7, "stage": "river", "subject": "ada", "intent": "She stops and listens",
+     "camera": {"move": "push_in", "subject": {"actor": "ada", "part": "chest"}, "from_distance": 3.6, "to_distance": 2.6, "angle": 12, "height": 0.25, "lens": 38}},
+    {"id": "rise", "start": 13, "stage": "river", "subject": "ada", "intent": "The light leaves her hands; the camera follows it into the sky",
+     "camera": {"move": "sky_rise", "from": [1.7, -3.2, 1.35], "aim": {"actor": "ada", "part": "chest", "offset": [0, 0, 0.15]}, "join": "night sky", "hold": 0.6, "lens": 38}},
+    {"id": "arrival", "start": 17, "stage": "hill", "subject": "bo", "intent": "It comes down to Bo",
+     "camera": {"move": "sky_fall", "to": [0.9, -3.9, 1.3], "aim": {"actor": "bo", "part": "chest", "offset": [-0.2, 0, 0.35]}, "join": "night sky", "hold": 0.6, "lens": 34}},
+    {"id": "together", "start": 23, "stage": "hill", "subject": "bo", "intent": "Ada joins him; slow half circle to the end",
+     "camera": {"move": "orbit", "centre": [0.1, 0.4, 1.05], "radius": 4.0, "from_angle": -26, "to_angle": 20, "height": 0.35, "lens": 36}}
+  ],
+
+  "actions": [
+    {"actor": "ada", "do": "walk", "start": 0, "end": 6.6, "to": [1.0, 0, 0], "face": 18},
+    {"actor": "ada", "do": "face", "start": 1.0, "end": 6.0, "expression": "smile"},
+    {"actor": "ada", "do": "look", "start": 7.4, "end": 10.0, "target": {"camera": true}, "share": 0.6},
+    {"actor": "ada", "do": "nod", "start": 10.2, "end": 11.6},
+    {"actor": "ada", "do": "offer", "start": 13.1, "end": 16.0, "reach": 0.46, "height": 0.56},
+    {"actor": "ada", "do": "face", "start": 13.2, "end": 17.0, "expression": "happy"},
+    {"actor": "bo", "do": "face", "start": 17, "end": 19.4, "expression": "surprised"},
+    {"actor": "bo", "do": "look", "start": 17, "end": 20, "target": [1.3, -1.8, 2.9]},
+    {"actor": "bo", "do": "offer", "start": 19.0, "end": 22.8, "reach": 0.42, "height": 0.56},
+    {"actor": "bo", "do": "face", "start": 19.4, "expression": "happy"},
+    {"actor": "ada", "do": "enter", "start": 23, "stage": "hill", "at": [-2.6, 0.2, 0], "yaw": 90},
+    {"actor": "ada", "do": "walk", "start": 23, "end": 25.2, "to": [-0.45, 0.4, 0], "face": 20},
+    {"actor": "bo", "do": "look", "start": 23.2, "end": 26.4, "target": {"actor": "ada", "part": "head"}},
+    {"actor": "ada", "do": "face", "start": 23, "expression": "smile"},
+    {"actor": "ada", "do": "wave", "start": 26.4, "end": 29.2, "hand": "R"},
+    {"actor": "bo", "do": "wave", "start": 26.8, "end": 29.4, "hand": "L"}
+  ],
+
+  "effects": [
+    {"type": "petals", "stage": "river", "box": [[-10, 0.6, 0.1], [9, 9, 2.1]], "count": 70, "drift": [2, 0, -5]},
+    {"type": "fireflies", "stage": "hill", "box": [[-6, 0.8, 0.3], [6, 7, 3]], "count": 30},
+    {"type": "heart", "id": "blue light", "start": 13.4, "end": 22.8, "gather": 0.6, "scatter": 0.6, "size": 0.32,
+     "keys": [
+       {"t": 13.4, "at": {"actor": "ada", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.26},
+       {"t": 15.2, "at": {"actor": "ada", "part": "hands", "offset": [0, 0, 0.2]}, "size": 0.28},
+       {"t": 16.4, "screen": [0.5, 0.5], "distance": 2.6, "size": 0.42},
+       {"t": 17.8, "screen": [0.68, 0.6], "distance": 2.6, "size": 0.38},
+       {"t": 19.8, "at": {"actor": "bo", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.27},
+       {"t": 22.8, "at": {"actor": "bo", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.27}
+     ]}
+  ]
+}

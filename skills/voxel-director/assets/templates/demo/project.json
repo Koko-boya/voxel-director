@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "title": "Little Light",
+  "notes": "Two original travelers, one blue light and three test words. Shows a lateral follow, a prop that leads through the sky into the next set, and timed 3D words",
+  "fps": 24,
+  "duration": 8,
+  "picture": [1080, 1080],
+  "safe_area": {"left": 0.05, "bottom": 0.05, "right": 0.95, "top": 0.95},
+  "seed": 4,
+  "style": {"mood": "night", "text": "amber", "moon": {"yaw": 10, "elevation": 40, "size": 7}},
+  "cues": "cues.csv",
+
+  "stages": [
+    {"id": "river", "set": "riverside", "options": {"trees": 5, "houses": 3, "leaves": "blossom"},
+     "props": [
+       {"type": "post", "id": "near post", "at": [-3.6, -1.75, 0], "height": 2.6, "power": 18},
+       {"type": "post", "id": "end post", "at": [2.6, 0.7, 0], "height": 2.8, "power": 30, "arm": 0.0},
+       {"type": "reeds", "at": [-1.6, -2.9, -0.5], "count": 9, "height": 1.7, "seed": 2},
+       {"type": "reeds", "at": [0.8, -3.1, -0.5], "count": 7, "height": 1.5, "seed": 5}
+     ]},
+    {"id": "hill", "set": "hilltop", "options": {"trees": 4, "houses": 2, "leaves": "autumn"},
+     "props": [
+       {"type": "lantern", "id": "camp light", "at": [-1.3, 0.8, 0], "power": 30},
+       {"type": "crate", "at": [-1.9, 1.3, 0], "size": 0.8, "yaw": 14},
+       {"type": "flower", "at": [1.0, -0.6, 0], "size": 0.3, "colour": "#ef9ab8"},
+       {"type": "flower", "at": [1.35, -0.25, 0], "size": 0.24, "colour": "#8fd0ff"}
+     ]}
+  ],
+
+  "cast": [
+    {"id": "ada", "look": "ember", "stage": "river", "at": [-3.4, 0, 0], "yaw": 90, "height": 1.7},
+    {"id": "bo", "look": "moss", "stage": "hill", "at": [0.2, 0.3, 0], "yaw": 8, "height": 1.8}
+  ],
+
+  "placements": {
+    "river sign": {"stage": "river", "mode": "sign", "at": [-1.9, 2.6, 2.15], "cell": 0.1, "light": 14},
+    "river sky": {"stage": "river", "mode": "sky", "screen": [0.5, 0.82], "distance": 14, "height": 0.13, "light": 0},
+    "hill sky": {"stage": "hill", "mode": "solid", "screen": [0.5, 0.84], "distance": 4.6, "height": 0.12, "light": 8}
+  },
+
+  "joins": {
+    "night sky": {"kind": "sky", "at": [0.6, -1.0, 7.0], "yaw": 10, "pitch": 58, "lens": 30}
+  },
+
+  "shots": [
+    {"id": "boardwalk", "start": 0, "stage": "river", "subject": "ada", "intent": "Travel beside Ada; reeds and a post pass close to the lens",
+     "camera": {"move": "lateral", "subject": "ada", "offset": [2.3, -3.9, 1.3], "aim_height": 1.2, "lead": 0.2, "lens": 32}},
+    {"id": "offer", "start": 2.75, "stage": "river", "subject": "ada", "intent": "She lets the blue light go; the camera follows it up",
+     "camera": {"move": "sky_rise", "from": [2.7, -2.9, 1.35], "aim": {"actor": "ada", "part": "chest", "offset": [0, 0, 0.15]}, "join": "night sky", "hold": 0.5, "lens": 38}},
+    {"id": "arrival", "start": 5, "stage": "hill", "subject": "bo", "intent": "The light comes down to Bo, who looks up and smiles",
+     "camera": {"move": "sky_fall", "to": [0.8, -3.5, 1.3], "aim": {"actor": "bo", "part": "chest", "offset": [0.1, 0, 0.35]}, "join": "night sky", "hold": 0.55, "lens": 34}}
+  ],
+
+  "actions": [
+    {"actor": "ada", "do": "face", "start": 0, "end": 2.6, "expression": "smile"},
+    {"actor": "ada", "do": "walk", "start": 0, "end": 2.7, "to": [1.35, 0, 0], "face": 20},
+    {"actor": "ada", "do": "offer", "start": 2.75, "end": 4.6, "reach": 0.46, "height": 0.56},
+    {"actor": "ada", "do": "look", "start": 3.0, "end": 5.0, "target": {"actor": "ada", "part": "hands", "offset": [0.2, -0.9, 0.35]}, "share": 0.8},
+    {"actor": "ada", "do": "face", "start": 2.9, "end": 5.0, "expression": "happy"},
+    {"actor": "bo", "do": "face", "start": 5.0, "end": 6.4, "expression": "surprised"},
+    {"actor": "bo", "do": "look", "start": 5.0, "end": 7.0, "target": [1.3, -1.8, 2.9]},
+    {"actor": "bo", "do": "look", "start": 7.0, "end": "end", "target": {"camera": true}, "share": 0.5},
+    {"actor": "bo", "do": "offer", "start": 6.1, "end": "end", "reach": 0.46, "height": 0.54},
+    {"actor": "bo", "do": "face", "start": 6.4, "expression": "happy"}
+  ],
+
+  "effects": [
+    {"type": "petals", "stage": "river", "box": [[-9, -2, 0.1], [9, 9, 2.1]], "count": 60, "drift": [1, 0, -2]},
+    {"type": "fireflies", "stage": "hill", "box": [[-6, -1, 0.3], [6, 7, 3]], "count": 26},
+    {"type": "heart", "id": "blue light", "start": 2.9, "end": 8, "gather": 0.45, "scatter": 0, "size": 0.32,
+     "keys": [
+       {"t": 2.9, "at": {"actor": "ada", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.26},
+       {"t": 3.7, "at": {"actor": "ada", "part": "hands", "offset": [0, 0, 0.2]}, "size": 0.28},
+       {"t": 4.5, "screen": [0.5, 0.5], "distance": 2.6, "size": 0.42},
+       {"t": 5.7, "screen": [0.68, 0.6], "distance": 2.6, "size": 0.38},
+       {"t": 6.8, "at": {"actor": "bo", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.27},
+       {"t": 8, "at": {"actor": "bo", "part": "hands", "offset": [0, 0, 0.18]}, "size": 0.27}
+     ]}
+  ]
+}

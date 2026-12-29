@@ -1,0 +1,4 @@
+id,text,start,emphasis,end,placement,status,note
+hello,HELLO,0.5,0.75,2.1,river sign,verified,Test word on the first click
+little,LITTLE,2.9,3.25,4.1,river sky,verified,Test word on the second click
+light,LIGHT,6.3,6.75,8,hill sky,verified,Test word on the third click

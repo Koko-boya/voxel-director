@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "title": "Two Steps and a Bow",
+  "fps": 24,
+  "duration": 5,
+  "picture": [1080, 1920],
+  "safe_area": {"left": 0.06, "bottom": 0.12, "right": 0.86, "top": 0.92},
+  "style": {"mood": "dusk"},
+  "stages": [{"id": "square", "set": "plaza", "options": {"houses": 4, "wet": 0.4}}],
+  "cast": [{"id": "kit", "look": "moss", "stage": "square", "at": [-1.6, 0.6, 0], "yaw": 60}],
+  "shots": [
+    {"id": "arrive", "start": 0, "stage": "square", "subject": "kit", "intent": "Kit walks in",
+     "camera": {"move": "lateral", "subject": "kit", "offset": [1.2, -4.4, 1.2], "lens": 34}},
+    {"id": "bow", "start": 2.6, "stage": "square", "subject": "kit", "intent": "Kit bows to us",
+     "camera": {"move": "push_in", "subject": "kit", "from_distance": 4.2, "to_distance": 2.8, "angle": 12, "lens": 40}}
+  ],
+  "actions": [
+    {"actor": "kit", "do": "walk", "start": 0, "end": 2.2, "to": [0, 0, 0], "face": 5},
+    {"actor": "kit", "do": "bow", "start": 3.0, "end": 4.4},
+    {"actor": "kit", "do": "face", "start": 2.6, "expression": "smile"}
+  ]
+}

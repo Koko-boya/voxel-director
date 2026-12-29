@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:1000px;background:#14161c;color:#f1efe8;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:1.5rem;margin:0 0 4px}p{color:#b9bdc8;max-width:75ch}
+audio{width:100%;margin:12px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #333947}
+td input{font:inherit;width:7em;background:#1c1f28;color:inherit;border:1px solid #4a5060;border-radius:4px;padding:3px 6px}
+td input.word{width:100%;min-width:8em}
+tr.now{background:#2b2a22}tr.now td:first-child{box-shadow:inset 3px 0 #ffb452}
+button,select{font:inherit;color:inherit;background:#262a35;border:1px solid #4a5060;border-radius:6px;padding:6px 12px;margin:0 6px 6px 0}
+button:focus-visible,input:focus-visible{outline:2px solid #ffb452;outline-offset:2px}
+kbd{border:1px solid #596073;border-radius:4px;padding:0 6px}
+.wide{overflow-x:auto}
+</style>
+<h1>__TITLE__</h1>
+<p>Choose the song, play it, and press <kbd>S</kbd> when the marked word starts, <kbd>E</kbd> on its strongest moment and <kbd>X</kbd> when it should leave. <kbd>E</kbd> and <kbd>X</kbd> are optional. <kbd>↓</kbd> and <kbd>↑</kbd> choose a word, <kbd>←</kbd> jumps back two seconds. Play slowly for close work: your reaction time is typically around 0.2 s, so check each mark by listening again.</p>
+<p><input type="file" id="file" accept="audio/*,video/*"> <label>Speed <select id="rate"><option value="1">1×</option><option value="0.75">¾×</option><option value="0.5">½×</option></select></label></p>
+<p id="shift"></p>
+<audio controls></audio>
+<div class="wide"><table><thead><tr><th>#</th><th>Word</th><th>start (s)</th><th>emphasis (s)</th><th>end (s)</th><th>frame</th><th></th></tr></thead><tbody></tbody></table></div>
+<p><button id="add">Add a word</button><button id="save">Save cues.csv</button> <span id="say" role="status"></span></p>
+<p>The file is saved by your browser; nothing leaves this computer. Words you marked here get the status “verified”; all others keep the status they had. Copy the file into your project folder and fill in the placement of new words.</p>
+<script>
+const D=/*__DATA__*/null;
+const $=s=>document.querySelector(s),au=$('audio'),body=$('tbody');let rows=D.words.map(w=>({id:'',start:'',emphasis:'',end:'',placement:'',style:'',status:'',note:'',...w})),now=0;
+// D.shift turns a time of the sound file into a time of the film: the film may begin in the middle of the song
+const film=()=>Math.max(0,au.currentTime+D.shift),hear=t=>{au.currentTime=Math.max(0,t-D.shift)};
+if(D.shift)$('#shift').textContent='Times in the table are film times. The film begins at '+(D.shift<0?(-D.shift).toFixed(3)+' s of this sound file.':'0 s; the sound starts '+D.shift.toFixed(3)+' s later.');
+au.onloadedmetadata=()=>hear(0);
+if(D.audio)au.src=D.audio;
+$('#file').onchange=e=>{if(e.target.files[0])au.src=URL.createObjectURL(e.target.files[0])};
+$('#rate').onchange=e=>au.playbackRate=+e.target.value;
+function draw(){body.innerHTML='';rows.forEach((r,i)=>{const t=document.createElement('tr');if(i===now)t.className='now';
+  t.innerHTML='<td>'+(i+1)+'</td><td><input class="word"></td><td><input data-k="start"></td><td><input data-k="emphasis"></td><td><input data-k="end"></td><td></td><td><button>Hear</button></td>';
+  const w=t.querySelector('.word');w.value=r.text;w.oninput=()=>r.text=w.value;w.setAttribute('aria-label','Word '+(i+1));
+  t.querySelectorAll('[data-k]').forEach(q=>{q.value=r[q.dataset.k];q.setAttribute('aria-label',q.dataset.k+' of word '+(i+1));q.oninput=()=>{r[q.dataset.k]=q.value;r.status='verified'}});
+  t.children[5].textContent=r.start===''?'':1+Math.floor((+(r.emphasis||r.start))*D.fps+0.5);
+  t.querySelector('button').onclick=()=>{now=i;hear(Math.max(0,+(r.start||0)-0.5));au.play();draw()};
+  t.onclick=e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){now=i;draw()}};body.append(t)})}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='file')return;const k=e.key.toLowerCase(),r=rows[now];
+  if(k==='arrowdown'||k==='arrowup'){e.preventDefault();now=Math.min(rows.length-1,Math.max(0,now+(k==='arrowdown'?1:-1)));draw();return}
+  if(k==='arrowleft'){e.preventDefault();au.currentTime=Math.max(0,au.currentTime-2);return}
+  if(!r)return;const t=film().toFixed(3);
+  if(k==='s'){r.start=t}else if(k==='e'){r.emphasis=t}else if(k==='x'){r.end=t;now=Math.min(rows.length-1,now+1)}else return;
+  r.status='verified';
+  draw()});
+$('#add').onclick=()=>{rows.splice(now+1,0,{id:'',text:'',start:'',emphasis:'',end:'',placement:'',style:'',status:'',note:''});now=Math.min(rows.length-1,now+1);draw()};
+$('#save').onclick=()=>{const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},seen={},ids=new Set(rows.map(r=>r.id).filter(Boolean));
+  const bad=rows.filter(r=>r.text&&r.start==='').length;
+  const lines=['id,text,start,emphasis,end,placement,style,status,note'].concat(rows.filter(r=>r.text&&r.start!=='').map(r=>{const s=r.text.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'word';let id=r.id;while(!id||(!r.id&&ids.has(id))){seen[s]=(seen[s]||0)+1;id=s+'_'+seen[s]}
+    return [id,r.text,r.start,r.emphasis,r.end,r.placement,r.style,r.status||'estimate',r.note].map(q).join(',')}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));a.download='cues.csv';a.click();
+  $('#say').textContent=(lines.length-1)+' cues saved'+(bad?', '+bad+' words without a start were left out':'')+'.'};
+draw();
+</script>
+</html>

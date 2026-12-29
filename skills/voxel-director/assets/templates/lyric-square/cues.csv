@@ -1,0 +1,11 @@
+# Placeholder words. Replace them with the real lyrics, one row per sung word or short phrase, then mark the times with: vd.py mark
+# Times are seconds from the start of the film. emphasis = the main light on the word. end = gone from here on.
+id,text,start,emphasis,end,placement,style,status,note
+your_1,YOUR,2.0,2.2,3.0,first sign,,estimate,placeholder
+words_1,WORDS,3.0,3.3,5.0,second sign,,estimate,placeholder
+go_1,GO,7.6,7.8,9.4,river low,,estimate,placeholder
+here_1,HERE,9.8,10.1,11.7,river low,,estimate,placeholder
+your_2,YOUR,13.6,13.8,14.6,river sky,,estimate,placeholder; the same word again has its own row and place
+words_2,WORDS,14.6,14.9,15.4,river sky,,estimate,placeholder
+here_2,HERE,20.0,20.4,22.4,hill sky,,estimate,placeholder
+again_1,AGAIN,24.6,25.0,29.5,hill sky,,estimate,placeholder

@@ -1,0 +1,11 @@
+# maintainer-only notes: inventory, licence advice, checklists
+/private/
+/dist/
+/scratch/
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+.voxel-director/
+.DS_Store
+Thumbs.db

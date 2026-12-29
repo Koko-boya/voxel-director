@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "title": "Rainy Hello",
+  "notes": "True portrait short without words. One traveler runs across a rainy square, jumps over a puddle and winks",
+  "fps": 24,
+  "duration": 7,
+  "picture": [1080, 1920],
+  "safe_area": {"left": 0.06, "bottom": 0.12, "right": 0.86, "top": 0.92},
+  "seed": 9,
+  "style": {"mood": "dusk", "exposure": 0.1},
+
+  "stages": [
+    {"id": "square", "set": "plaza", "options": {"houses": 6, "wet": 0.75, "puddles": 9, "pool": [0.6, -0.4, 1.3, 0.8], "leaves": "autumn"},
+     "props": [
+       {"type": "crate", "at": [2.6, 2.4, 0], "size": 0.9, "yaw": 12},
+       {"type": "crate", "at": [2.7, 2.5, 0.9], "size": 0.6, "yaw": 31, "block": "planks_pale"},
+       {"type": "lantern", "at": [1.9, 2.0, 0], "power": 24}
+     ]}
+  ],
+
+  "cast": [
+    {"id": "kit", "look": "moss", "stage": "square", "at": [-4.6, 3.4, 0], "yaw": 50, "height": 1.75}
+  ],
+
+  "shots": [
+    {"id": "dash", "start": 0, "stage": "square", "subject": "kit", "intent": "Chase through the rain, low and close",
+     "camera": {"move": "chase", "subject": "kit", "distance": 3.0, "height": 1.0, "side": 0.8, "aim_height": 1.1, "lens": 26}},
+    {"id": "leap", "start": 2.2, "stage": "square", "subject": "kit", "intent": "Wide and low: the jump over the puddle, mirrored in the water",
+     "camera": {"move": "dolly", "from": [1.7, -4.8, 0.7], "to": [1.2, -4.2, 0.8], "aim": [0.8, -0.2, 1.05], "lens": 32}},
+    {"id": "wink", "start": 4.4, "stage": "square", "subject": "kit", "intent": "Push in to the face; the wink is the last beat",
+     "camera": {"move": "push_in", "subject": {"actor": "kit", "part": "head"}, "from_distance": 3.4, "to_distance": 1.5, "angle": 14, "height": -0.05, "lens": 40}}
+  ],
+
+  "actions": [
+    {"actor": "kit", "do": "face", "start": 0, "end": 2.6, "expression": "happy"},
+    {"actor": "kit", "do": "run", "start": 0, "end": 2.6, "path": [[-2.2, 1.6, 0], [0.2, 0.6, 0]], "face": 45},
+    {"actor": "kit", "do": "face", "start": 2.6, "end": 3.6, "expression": "surprised"},
+    {"actor": "kit", "do": "jump", "start": 2.75, "end": 3.7, "height": 0.75},
+    {"actor": "kit", "do": "turn", "start": 3.8, "end": 4.35, "yaw": 12},
+    {"actor": "kit", "do": "face", "start": 3.6, "end": 5.7, "expression": "smile"},
+    {"actor": "kit", "do": "wave", "start": 4.5, "end": 6.0, "hand": "R"},
+    {"actor": "kit", "do": "look", "start": 4.3, "end": 7.0, "target": {"camera": true}, "share": 0.7},
+    {"actor": "kit", "do": "face", "start": 5.9, "end": 6.6, "expression": "wink"},
+    {"actor": "kit", "do": "face", "start": 6.6, "expression": "smile"}
+  ],
+
+  "effects": [
+    {"type": "rain", "stage": "square", "box": [[-8, -3.2, 0], [8, 9, 9]], "count": 480, "splashes": 80},
+    {"type": "ripple", "stage": "square", "at": [0.8, -0.4, 0.02], "start": 3.5, "radius": 1.0}
+  ]
+}
